@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>レストラン注文アプリ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <div class="table-info">
+                <span class="table-number">Table 12</span>
+            </div>
+            <div class="header-title">ご注文タブレット</div>
+            <div class="total-summary">
+                <span class="total-label">合計:</span>
+                <span class="total-price">¥<span id="header-total">0</span></span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- 左サイドバー (カテゴリ) -->
+            <nav class="category-sidebar" id="category-sidebar">
+                <!-- カテゴリはJSで生成 -->
+            </nav>
+
+            <!-- メイン商品表示エリア -->
+            <main class="product-grid" id="product-grid">
+                <!-- 商品はJSで生成 -->
+            </main>
+
+            <!-- 右サイドバー (カート) -->
+            <aside class="cart-sidebar">
+                <div class="cart-header">
+                    <h2><i class="fa-solid fa-cart-shopping"></i> 注文リスト</h2>
+                </div>
+                <div class="cart-items" id="cart-items">
+                    <!-- カートの中身はJSで生成 -->
+                    <div class="empty-cart-message">商品が選択されていません</div>
+                </div>
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <span>小計 (<span id="cart-count">0</span>点)</span>
+                        <span class="cart-total-price">¥<span id="cart-total-amount">0</span></span>
+                    </div>
+                    <button class="order-button" id="open-order-modal" disabled>
+                        注文を確定する <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- 商品詳細モーダル -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content product-modal-content">
+            <button class="modal-close" id="close-product-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="product-detail-layout">
+                <div class="product-detail-image-container">
+                    <img id="modal-product-image" src="" alt="Product">
+                </div>
+                <div class="product-detail-info">
+                    <h2 id="modal-product-name">商品名</h2>
+                    <p class="modal-product-desc" id="modal-product-desc">商品説明がここに入ります。</p>
+                    <div class="modal-price">¥<span id="modal-product-price">0</span></div>
+
+                    <div class="quantity-control-container">
+                        <span class="quantity-label">数量</span>
+                        <div class="quantity-controls">
+                            <button class="qty-btn minus" id="modal-qty-minus"><i
+                                    class="fa-solid fa-minus"></i></button>
+                            <span class="qty-display" id="modal-qty-display">1</span>
+                            <button class="qty-btn plus" id="modal-qty-plus"><i class="fa-solid fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <button class="add-to-cart-button" id="modal-add-to-cart">
+                        カートに追加する
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注文確認モーダル -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-content order-modal-content">
+            <button class="modal-close" id="close-order-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="order-confirmation-header">
+                <h2>ご注文確認</h2>
+                <p>以下の内容で注文を確定しますか？</p>
+            </div>
+            <div class="order-review-list" id="order-review-list">
+                <!-- JSで生成 -->
+            </div>
+            <div class="order-confirmation-total">
+                <span>合計金額:</span>
+                <span class="final-total-price">¥<span id="order-final-total">0</span></span>
+            </div>
+            <div class="order-modal-actions">
+                <button class="cancel-order-button" id="cancel-order">戻る</button>
+                <button class="confirm-order-button" id="confirm-order">注文を送信</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注文完了画面 -->
+    <div class="success-overlay" id="success-overlay">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h2>ご注文ありがとうございます</h2>
+            <p>注文が送信されました。</p>
+            <p class="practice-note">※これは練習アプリです</p>
+            <button class="back-to-home" id="back-to-home">トップに戻る</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
